@@ -1,0 +1,226 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Exam Question Generator</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      color: #333;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      max-width: 800px;
+      margin: 50px auto;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      text-align: center;
+      color: #0056b3;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    textarea {
+      width: 100%;
+      height: 100px;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-top: 5px;
+      font-size: 15px;
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .output {
+      margin-top: 30px;
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <CENTER>
+
+<div class="container">
+  <h2>Exam Question Generator</h2>
+
+  <label>College Name:</label>
+  <input type="text" id="collegeName" style="width: 100%; 
+  padding: 10px; 
+  border-radius: 6px; 
+  border: 1px solid #ccc;
+  margin-top: 5px; 
+  font-size: 15px;" placeholder="Enter college name">
+
+  <label>Subject Name:</label>
+  <input type="text" id="subjectName" style="width: 100%; 
+  padding: 10px; 
+  border-radius: 6px; 
+  border: 1px solid #ccc; 
+  margin-top: 5px; 
+  font-size: 15px;" placeholder="Enter subject name">
+
+  <label>Subject Code:</label>
+  <input type="text" id="subjectCode" style="width: 100%; 
+  padding: 10px; 
+  border-radius: 6px; 
+  border: 1px solid #ccc;
+  margin-top: 5px; 
+  font-size: 15px;" placeholder="Enter subject code">
+
+  <label>DATE:</label>
+  <input type="text" id="date" style="width: 100%; 
+  padding: 10px; 
+  border-radius: 6px; 
+  border: 1px solid #ccc;
+  margin-top: 5px; 
+  font-size: 15px;" placeholder="Enter date">
+  <label>Enter Part A Questions (10 Questions):</label>
+  <textarea id="partA" placeholder="Q1
+Q2
+Q3
+Q4
+Q5
+Q6
+Q7
+Q8
+Q9
+Q10"></textarea>
+
+  <label>Enter Part B Questions (7 Questions):</label>
+  <textarea id="partB" placeholder="Q1
+Q2
+Q3
+Q4
+Q5
+Q6
+Q7"></textarea>
+
+  <label>Enter Part C Questions (3 Questions):</label>
+  <textarea id="partC" placeholder="Q1
+Q2
+Q3"></textarea>
+</CENTER>
+  <button onclick="generate()">Generate Question Paper</button>
+  <button onclick="download()">Download as Word File</button>
+
+  <div class="output" id="output"></div>
+</div>
+
+<script>
+function shuffle(array) {
+  let currentIndex = array.length, randomIndex;
+  while (currentIndex !== 0) {
+    randomIndex = Math.floor(Math.random() * currentIndex);
+    currentIndex--;
+    [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+  }
+  return array;
+}
+
+let generatedPaper = '';
+
+function generate() {
+  const partA = document.getElementById('partA').value.trim().split('\n');
+  const partB = document.getElementById('partB').value.trim().split('\n');
+  const partC = document.getElementById('partC').value.trim().split('\n');
+  const output = document.getElementById('output');
+
+  if (partA.length < 10 || partB.length < 7 || partC.length < 3) {
+    output.innerText = "Please provide Questions:\n- 10 questions in Part A\n- 7 in Part B\n- 3 in Part C.";
+    return;
+  }
+
+  const selectedA = shuffle([...partA]).slice(0, 5);
+  const selectedB = shuffle([...partB]).slice(0, 4);
+  const selectedC = shuffle([...partC]).slice(0, 2);
+  const collegeName = document.getElementById('collegeName').value.trim();
+  const subjectName = document.getElementById('subjectName').value.trim();
+  const subjectcode = document.getElementById('subjectCode').value.trim();
+  const date = document.getElementById('date').value.trim();
+
+  let result = `                                                                               ${collegeName}\n 
+                                                                                                ${subjectName}\n  
+                                                                                                ${subjectcode}\n
+                                                                                                  QUESTION PAPER\n\n`;
+  result += `TOTAL MARKS: 50\n\n`;
+  result += `DATE: ${date}\n\n`;
+  result += `TIME: 1.5 Hours\n\n`;
+  result += `PART A (Answer all 5 questions)\n(5*2=10)\n`;
+  selectedA.forEach((q, i) => {
+    result += `${i + 1}. ${q}\n`;
+  });
+
+  result += `\nPART B (Answer any one question in OR choice)\n(2*13=26)\n`;
+  for (let i = 0; i < 2; i++) {
+    const q1 = selectedB[i*2];
+    const q2 = selectedB[i*2 + 1];
+    result += `${i + 1}. a) ${q1}\n   OR\n   b) ${q2}\n`;
+  }
+
+  result += `\nPART C (Answer any 1 question in OR choice)\n(1*14=14)\n`;
+  const q1 = selectedC[0];
+  const q2 = selectedC[1];
+  result += `1. a) ${q1}\n   OR\n   b) ${q2}\n`;
+
+  generatedPaper = result; 
+  output.innerText = result;
+}
+
+function download() {
+  if (!generatedPaper) {
+    alert("Please generate the question paper first.");
+    return;
+  }
+
+  const blob = new Blob([generatedPaper], { type: 'application/msword' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const subjectName = document.getElementById('subjectName').value.trim() || 'Question_Paper';
+  a.download = `${subjectName.replace(/\s+/g, '_')}_Exam.doc`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>                                                                                                                                                                                                       
